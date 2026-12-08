@@ -39,6 +39,7 @@ const WEPs = (() => {
     '<<StudLastFirst>>': 'studlastfirst',
     '<<Grade>>': 'grade',
     '<<StudFirst>>': 'studfirst',
+    '<<StudLast>>': 'studlast',
     '<<StudentNumber>>': 'studentnumber',
     '<<GiftedArea>>': 'giftedarea',
     '<<SchoolCode>>': 'schoolcode'
@@ -107,7 +108,7 @@ const WEPs = (() => {
         case "partial":
           const mixedMsg = `Process completed with some failures. ${theRslts.successful} successful, ${theRslts.failed} failed. Check Failed_Documents sheet for details.`;
           SpreadsheetApp.getActiveSpreadsheet().toast(mixedMsg, "Completed with errors!", -1);
-          logIt({ level: "warn", theMsg: mixedMsg });
+          logIt({ level: "warning", theMsg: mixedMsg });
           settings.setSetting(CONFIG.KEYS.ROW_NUM, 0);
           break;
         case "error":
@@ -264,7 +265,7 @@ const WEPs = (() => {
       } catch (err) {
         const errorMsg = `ERROR: Template file with ID '${fileID}' not found. Please check your settings.`;
         SpreadsheetApp.getActiveSpreadsheet().toast(errorMsg, "Script Error", -1);
-        logIt({ level: "severe", theMsg: errorMsg });
+        logIt({ level: "severe", theMsg: errorMsg, error: err });
         return results;
       }
 

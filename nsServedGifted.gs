@@ -143,6 +143,11 @@ var nsServedGiftedRouter = {}
 nsServedGiftedRouter.servedGiftedStandard = () => {
   nsServedGifted.getServedGifted()
 }
+//For Bvck Elementaries Served in area only!!
+nsServedGiftedRouter.servedGiftedBvck = ()=> {
+  //Passing 1 is true and it will follow HHelem process with is what we need
+  nsServedGifted.getServedGifted(1)
+}
 //For HH to catch elem
 nsServedGiftedRouter.servedGiftedHH = () => {
   let ui = SpreadsheetApp.getUi();

@@ -104,8 +104,8 @@ var logError = logIt;
  */
 const testLog = () => {
   logIt({
-    level: "info",
-    theMsg: "Test log entry from testLog function",
+    level: "warning",
+    theMsg: "Test warning log entry from testLog function",
   });
 };
 
@@ -132,7 +132,7 @@ const testLogWithError = () => {
     throw new Error("This is a test error with stack trace");
   } catch (err) {
     logIt({
-      level: "severe",
+      level: "warning",
       theMsg: "Test error log entry",
       error: err
     });

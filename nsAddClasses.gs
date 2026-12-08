@@ -240,7 +240,7 @@ function addClassesToTable(classData) {
       theData = classData;
     } else {
       const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("forClasses");
-      theData = sheet.getRange(2, 9, sheet.getLastRow() - 1, sheet.getLastColumn()).getValues();
+      theData = sheet.getRange("L1").getDataRegion().getValues().slice(1)
     }
     
     const rowNum = parseInt(settings.getSetting("classRowNum") || "0");
